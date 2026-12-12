@@ -1,0 +1,16 @@
+<%- include("partials/header", { title: "All Posts" }) %>
+<h1>All Posts</h1>
+<% if (!posts.length) { %>
+  <p class="empty">No posts yet. <a href="/posts/new">Write the first one.</a></p>
+<% } %>
+<div class="grid">
+  <% posts.forEach(p => { %>
+    <article class="card">
+      <h2><a href="/posts/<%= p.id %>"><%= p.title %></a></h2>
+      <p class="meta">By <%= p.author %> · <%= p.created_at.toLocaleDateString("en-GB") %></p>
+      <p><%= p.content.length > 140 ? p.content.slice(0, 140) + "..." : p.content %></p>
+      <a href="/posts/<%= p.id %>" class="read">Read more →</a>
+    </article>
+  <% }) %>
+</div>
+<%- include("partials/footer") %>

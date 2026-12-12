@@ -1,0 +1,23 @@
+<%- include("partials/header", { title: post.id ? "Edit Post" : "New Post" }) %>
+<h1><%= post.id ? "Edit Post" : "New Post" %></h1>
+<% if (errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+  </ul>
+<% } %>
+<form action="<%= action %>" method="<%= method %>" class="form">
+  <label>Title
+    <input type="text" name="title" maxlength="200" value="<%= post.title || '' %>" required />
+  </label>
+  <label>Author
+    <input type="text" name="author" maxlength="100" value="<%= post.author || '' %>" required />
+  </label>
+  <label>Content
+    <textarea name="content" rows="10" required><%= post.content || '' %></textarea>
+  </label>
+  <div class="actions">
+    <button type="submit" class="btn"><%= post.id ? "Update" : "Publish" %></button>
+    <a href="<%= post.id ? '/posts/' + post.id : '/' %>" class="btn ghost">Cancel</a>
+  </div>
+</form>
+<%- include("partials/footer") %>
